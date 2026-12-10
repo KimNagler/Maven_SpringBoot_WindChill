@@ -30,7 +30,7 @@ jobs:
     - name: FatJar-Datei veröffentlichen
       uses: actions/upload-artifact@v7
       with:
-        name: WindChill_FatJar
-        path: target/windchill-*-SNAPSHOT${{ matrix.version }}.jar
+        name: WindChill_FatJar_${{ matrix.version }}
+        path: target/windchill-*-SNAPSHOT.jar
         if-no-files-found: error
         retention-days: 3
