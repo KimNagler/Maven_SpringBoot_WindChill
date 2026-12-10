@@ -8,6 +8,9 @@ on:
 jobs:
   job-fatjar:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        version: [21,25]
     timeout-minutes: 10     
     steps:
     - name: Git-Repo auschecken
@@ -15,7 +18,7 @@ jobs:
     - name: JDK einrichten
       uses: actions/setup-java@v6
       with:
-        java-version: 25
+        java-version: ${{ matrix.version }}
         distribution: 'temurin'
         cache: maven
     - name: Maven-Wrapper ausführbar machen
